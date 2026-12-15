@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SATRIA PPJ</title>
+
+  <!-- Font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&family=Bebas+Neue&family=Open+Sans:wght@400;600;800&display=swap">
+
+  <!-- CSS (urutan jangan diubah) -->
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="main">
+
+  <!-- Latar neon heksagon -->
+  <canvas id="fx"></canvas>      <!-- animasi latar -->
+  <canvas id="fx2"></canvas>
+
+  <!-- Pengumuman / event / mode admin (diisi script) -->
+  <div id="banner" class="banner hide"></div>
+
+  <!-- ================= HEADER + TAB BAR ATAS ================= -->
+  <header class="nav">
+    <div class="nav-in">
+
+      <!-- Logo + judul -->
+      <a class="brand" data-go="main">
+        <div class="lg">
+          <img id="lgi" class="logo" alt="Logo Menkorpstar" src="assets/logo.png">
+          <canvas id="shine" class="shine"></canvas>   <!-- kilau logo -->
+        </div>
+        <div class="bt">
+          <b>SATRIA PPJ</b>
+          <span id="sub" class="tw"></span>            <!-- teks ketik maju-mundur -->
+        </div>
+      </a>
+
+      <!-- Tab bar: Beranda, Profil, Kontak, Logbook, Galeri (dibuat script) -->
+      <nav class="mn hide" id="mn"></nav>
+
+      <!-- Menu 3 garis -->
+      <div class="menu" id="menu">
+        <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+        <div class="drop" id="drop"></div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= ISI HALAMAN ================= -->
+  <main id="view"></main>
+
+  <!-- ================= TEKS BERJALAN (paling bawah) ================= -->
+  <footer class="mqw"><div class="mq" id="ft"></div></footer>
+
+  <!-- Dokumen PDF jadwal duty (hanya dipakai saat mencetak / UNDUH) -->
+  <div id="printdoc"></div>
+
+  <!-- Jendela berita di pojok, jendela pop-up, notifikasi kecil -->
+  <aside id="news" class="news hide"></aside>
+  <div id="modal" class="modal hide"></div>
+  <div id="toast" class="toast hide"></div>
+
+
+  <!-- =====================================================================
+       TEMPLATE HALAMAN — ubah teks / susunan di sini.
+       data-t="..."     : teks (otomatis diterjemahkan, kunci = teks Indonesia di js/i18n.js)
+       data-t-em="..."  : teks dengan kata yang disorot merah: *kata*
+       ===================================================================== -->
+
+  <!-- ---------- TEMPLATE: LOGIN ---------- -->
+  <template id="tpl-login">
+    <div class="stage">
+      <div class="box" id="lgn">
+        <h3 class="tw" id="wl"></h3>
+
+        <div class="rev">
+          <div class="s">Choose your Authority!</div>
+
+          <!-- Pilihan otoritas: Guest / Admin -->
+          <div class="sel" id="sel">
+            <button class="selb" id="selb" type="button">
+              <span id="selv">TARUNA (NIT)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg>
+            </button>
+            <div class="sell">
+              <button data-lm="nit">TARUNA (NIT)</button>
+              <button data-lm="guest" id="lmg">GUEST</button>
+              <button data-lm="admin">ADMIN</button>
+            </div>
+          </div>
+
+          <!-- Kolom NIT (default: login Taruna). NIT hanya angka, 9–11 digit -->
+          <div class="pw open" id="nitw">
+            <div class="f">
+              <span class="lock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+              </span>
+              <div class="in">
+                <input id="nitv" type="text" inputmode="numeric" maxlength="11" placeholder="Masukkan NIT" autocomplete="username">
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom password (muncul jika memilih Admin) -->
+          <div class="pw" id="pww">
+            <div class="f">
+              <span class="lock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2" fill="#000"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+              </span>
+              <div class="in">
+                <input id="p" type="password" placeholder="Password" autocomplete="current-password">
+                <button class="eye" id="eye" type="button">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path id="sl" d="M3 3l18 18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="err" id="err"></div>
+          <button class="go" id="go">LOGIN</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+
+  <!-- ---------- TEMPLATE: BERANDA ---------- -->
+  <template id="tpl-home">
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-in">
+        <div>
+          <div class="kick" data-t="SATRIA PPJ • POLITEKNIK PENERBANGAN JAYAPURA"></div>
+          <h1 data-t-em="Membentuk Taruna yang *Berintegritas* dan Disiplin"></h1>
+          <p data-t="Situs web berisi Informasi dan Layanan cepat akses untuk Taruna Politeknik Penerbangan Jayapura"></p>
+          <div class="cta">
+            <button class="btn big" data-go="informasi" data-t="Lihat Informasi →"></button>
+            <a class="btn big ghost" id="btn-layanan" target="_blank" rel="noopener"><span data-t="Layanan"></span> ↗</a>
+          </div>
+        </div>
+        <img class="hl" data-logo alt="Logo Menkorpstar">
+      </div>
+    </section>
+
+    <!-- 2. LAYANAN AKSES CEPAT (kartu diatur di js/config.js → QUICK) -->
+    <section class="sec">
+      <div class="kk" data-t="LAYANAN"></div>
+      <h2 class="st" data-t="Layanan Akses Cepat"></h2>
+      <div class="gr" id="slot-quick"></div>
+    </section>
+
+    <!-- 3. DUTY HARI INI | DUTY BERIKUTNYA -->
+    <section class="sec">
+      <div class="kk">DUTY</div>
+      <div class="tabs">
+        <button data-dtab="now"  data-t="Duty Hari Ini"></button>
+        <button data-dtab="next" data-t="Duty Berikutnya"></button>
+      </div>
+      <div class="gr two" id="slot-duty"></div>
+    </section>
+
+    <!-- 4. KEGIATAN HARI INI -->
+    <section class="sec">
+      <div class="kk" data-t="KEGIATAN"></div>
+      <div class="kg">
+        <h3 data-t="Kegiatan Hari Ini"></h3>
+        <div id="slot-kegiatan"></div>
+        <p><button class="btn" data-go="hari" data-t="Lihat semua →"></button></p>
+      </div>
+    </section>
+
+    <!-- 5. DATA JUMLAH TARUNA (angka diatur di js/config.js → STATISTIK) -->
+    <section class="sec">
+      <div class="kk" data-t="JUMLAH TARUNA"></div>
+      <h2 class="st" data-t="Data Jumlah Taruna"></h2>
+      <div class="stats">
+        <div class="stat">
+          <small data-t="JUMLAH TARUNA"></small>
+          <b data-stat="total">0</b>
+          <span data-t="Total Taruna"></span>
+        </div>
+        <div class="stat">
+          <b data-stat="aktif">0</b>
+          <span data-t="Taruna Aktif"></span>
+        </div>
+        <div class="stat">
+          <b data-stat="ojt">0</b>
+          <span data-t="On The Job Training"></span>
+        </div>
+        <div class="stat">
+          <small data-t="JUMLAH PRODI"></small>
+          <div class="pr"><b data-stat="mbu">0</b><span data-t="Taruna MBU"></span></div>
+          <div class="pr"><b data-stat="tlb">0</b><span data-t="Taruna TLB"></span></div>
+        </div>
+      </div>
+    </section>
+
+  </template>
+
+
+  <!-- ---------- TEMPLATE: FOOTER BAWAH ---------- -->
+  <template id="tpl-footer">
+    <div class="fbk">
+      <div class="fbk-in">
+        <div>
+          <h4><span data-t="Media Sosial"></span> Menkorpstar</h4>
+          <div class="soc" id="slot-sosial"></div>
+        </div>
+        <div>
+          <h4 data-t="Email"></h4>
+          <a id="slot-email"></a>
+          <h4 class="mt" data-t="Telepon"></h4>
+          <div id="slot-telp"></div>
+        </div>
+        <div>
+          <h4 data-t="Alamat"></h4>
+          <div id="slot-alamat"></div>
+        </div>
+      </div>
+      <div class="cp"><span id="slot-copy"></span></div>
+    </div>
+  </template>
+
+
+  <!-- ================= SCRIPT (urutan jangan diubah) ================= -->
+  <script src="script.js"></script>
+</body>
+</html>

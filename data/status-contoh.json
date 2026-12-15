@@ -1,0 +1,19 @@
+{
+  "maint": {
+    "on": false,
+    "msg": "Situs sedang dalam pemeliharaan. Silakan kembali beberapa saat lagi.",
+    "until": 0
+  },
+  "banner": {
+    "on": false,
+    "text": "",
+    "level": "info"
+  },
+  "ew": "auto",
+  "theme": {
+    "preset": "default",
+    "bg": "",
+    "fx": "",
+    "colors": {}
+  }
+}
